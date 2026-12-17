@@ -18,6 +18,13 @@ describe("production transport", () => {
     assert.match(server, /server\.listen\(config\.socketPath/);
   });
 
+  it("always pulls the latest cloudflared image", () => {
+    const local = readFileSync(new URL("../docker-compose.local.yml", import.meta.url), "utf8");
+    for (const source of [compose, local]) {
+      assert.match(source, /image: cloudflare\/cloudflared:latest\n\s+pull_policy: always/);
+    }
+  });
+
   it("smoke tests the production image through a Unix socket", () => {
     assert.match(ci, /PUBLIC_ORIGIN=https:\/\/test\.example\.com/);
     assert.match(ci, /SOCKET_PATH=\/tmp\/anonshock\.sock/);

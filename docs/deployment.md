@@ -34,6 +34,9 @@ docker compose up -d
 The main Compose file pulls `ghcr.io/nanashithenameless/anonshock:latest`. Wait for the app to become
 healthy and `cloudflared` to be running, then open `https://anonshock.example.invalid`.
 
+The `cloudflared` service uses `pull_policy: always`, so every `docker compose up` fetches the newest
+`cloudflare/cloudflared:latest` image and recreates the container if it changed.
+
 ## Local image
 
 The standalone local stack builds the current checkout and uses separate containers and volumes:

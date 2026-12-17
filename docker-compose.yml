@@ -27,6 +27,7 @@ services:
 
   cloudflared:
     image: cloudflare/cloudflared:latest
+    pull_policy: always
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
